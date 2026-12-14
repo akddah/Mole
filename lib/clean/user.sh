@@ -438,6 +438,9 @@ clean_user_essentials() {
                 # The Browsers row owns Ardia's Chromium caches. Keep its Sparkle state.
                 # TypeScript's typings cache is owned by clean_dev_frontend with editor guards.
                 Google | mbx | Homebrew | com.ardia.browser | typescript | TypeScript) continue ;;
+                # flutter-ship's build copies: clean_build_mac removes the ones not built
+                # for a while, never while a build runs. Swept whole they went mid-build.
+                playstore | testflight) continue ;;
             esac
             # Another Chromium browser keeps its live cache in a plain folder
             # here the way Chrome does under Google; leave it while that

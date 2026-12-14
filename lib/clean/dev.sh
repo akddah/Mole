@@ -7524,6 +7524,7 @@ clean_developer_tools() {
 
     # GUI developer applications
     _run_developer_cleanup_step --strict clean_xcode_tools || return $?
+    _run_developer_cleanup_step clean_build_mac || return $?
     _run_developer_cleanup_step clean_instruments_unsaved_traces || return $?
     _run_developer_cleanup_step clean_code_editors || return $?
 
